@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hicham markiert </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 255, 21, 0.989);
+        }
+        
+        .cart-badge {
+            animation: bounce 0.5s ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">🛍️</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">هشام ماركت</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button onclick="toggleCart()" class="relative bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                        <span class="flex items-center space-x-2 space-x-reverse">
+                            <span>🛒</span>
+                            <span>السلة</span>
+                        </span>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">مرحبا بيك</h2>
+            <p class="text-xl text-gray-600">دوز الكموض ديالك والتوصيل بالمجان 🚚 فينما كنتي فالمغريب👌</p>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-12">
+            <!-- Product 1 -->
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-br from-red-400 to-pink-500 flex items-center justify-center">
+                    <span class="text-6xl"> <img src="61rYWHxTG2L._AC_.jpg"></span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">حامل هاتف صدري </h3>
+                    <p class="text-gray-600 mb-4">هدا المنتج يساعد على تتبيت الهاتف اتناء المشي او القيادة </p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-blue-600">169 درهم</span>
+                        <span class="text-sm text-gray-500 line-through">199 درهم</span>
+                    </div>
+                    <div class="flex items-center space-x-2 space-x-reverse mb-4">
+                        <button onclick="changeQuantity('product1', -1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">-</button>
+                        <span id="quantity-product1" class="mx-3 font-semibold">1</span>
+                        <button onclick="changeQuantity('product1', 1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">+</button>
+                    </div>
+                    <button onclick="addToCart('product1', 'حامل هاتف صدري', 199)" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                        إضافة للسلة
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center">
+                    <span class="text-6xl"><img src="Sony-Playstation-Portable-PSP-1000-Blue-Used_a1867cd3-b2e4-4b74-8278-6bc00433a481.a58ae3e132dbce924d5c14aebc7df523.avif" alt=""></span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">لعبة psp الشهيرة</h3>
+                    <p class="text-gray-600 mb-4">هده العبة تدعم جميع انواع الالعاب ومع شاحنها الاصلي</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-blue-600">599 درهم</span>
+                        <span class="text-sm text-gray-500 line-through">450 درهم</span>
+                    </div>
+                    <div class="flex items-center space-x-2 space-x-reverse mb-4">
+                        <button onclick="changeQuantity('product2', -1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">-</button>
+                        <span id="quantity-product2" class="mx-3 font-semibold">1</span>
+                        <button onclick="changeQuantity('product2', 1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">+</button>
+                    </div>
+                    <button onclick="addToCart('product2', 'لعبة psp الشهيرة', 599)" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                        إضافة للسلة
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center">
+                    <span class="text-6xl"><img src="4a931c82-b31f-4002-acb9-d432da7f8df9.webp" alt=""></span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">ق</h3>قناع واقي من البرد</h3>
+                    <p class="text-gray-600 mb-4">هذا القناع يغطي عنك البرد للحفاض على صحتك</p>ء</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-blue-600">99 درهم</span>
+                        <span class="text-sm text-gray-500 line-through">149 درهم</span>
+                    </div>
+                    <div class="flex items-center space-x-2 space-x-reverse mb-4">
+                        <button onclick="changeQuantity('product3', -1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">-</button>
+                        <span id="quantity-product3" class="mx-3 font-semibold">1</span>
+                        <button onclick="changeQuantity('product3', 1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">+</button>
+                    </div>
+                    <button onclick="addToCart('product3', 'قناع واقي للبرد', 99 )" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                        إضافة للسلة
+                    </button>
+                </div>
+            </div>
+
+            
+                   
+            
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800">سلة التسوق</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+        </div>
+        
+        <div id="cartItems" class="p-6 flex-1 overflow-y-auto max-h-96">
+            <p class="text-gray-500 text-center">السلة فارغة</p>
+        </div>
+        
+        <div class="border-t p-6">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-semibold">المجموع:</span>
+                <span id="cartTotal" class="text-xl font-bold text-blue-600">0</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                إتمام الشراء
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40" onclick="toggleCart()"></div>
+
+    <script>
+        let cart = [];
+        let cartCount = 0;
+        let cartTotal = 0;
+
+        function changeQuantity(productId, change) {
+            const quantityElement = document.getElementById(`quantity-${productId}`);
+            let currentQuantity = parseInt(quantityElement.textContent);
+            
+            currentQuantity += change;
+            if (currentQuantity < 1) currentQuantity = 1;
+            if (currentQuantity > 99) currentQuantity = 99;
+            
+            quantityElement.textContent = currentQuantity;
+        }
+
+        function addToCart(productId, productName, price) {
+            const quantity = parseInt(document.getElementById(`quantity-${productId}`).textContent);
+            
+            // Check if product already exists in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: price,
+                    quantity: quantity
+                });
+            }
+            
+            updateCartDisplay();
+            
+            // Reset quantity to 1
+            document.getElementById(`quantity-${productId}`).textContent = '1';
+            
+            // Show success animation
+            const cartCountElement = document.getElementById('cartCount');
+            cartCountElement.classList.add('cart-badge');
+            setTimeout(() => {
+                cartCountElement.classList.remove('cart-badge');
+            }, 500);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+
+        function updateCartQuantity(productId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                updateCartDisplay();
+            }
+        }
+
+        function updateCartDisplay() {
+            cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            
+            document.getElementById('cartCount').textContent = cartCount;
+            document.getElementById('cartTotal').textContent = cartTotal.toLocaleString() + 'درهم';
+            
+            const cartItemsContainer = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-gray-500 text-center">السلة فارغة</p>';
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg mb-3 fade-in">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800">${item.name}</h4>
+                            <p class="text-blue-600 font-bold">${item.price.toLocaleString()} درهم</p>
+                        </div>
+                        <div class="flex items-center space-x-2 space-x-reverse">
+                            <button onclick="updateCartQuantity('${item.id}', ${item.quantity - 1})" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded-full flex items-center justify-center text-sm">-</button>
+                            <span class="mx-2 font-semibold">${item.quantity}</span>
+                            <button onclick="updateCartQuantity('${item.id}', ${item.quantity + 1})" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded-full flex items-center justify-center text-sm">+</button>
+                            <button onclick="removeFromCart('${item.id}')" class="text-red-500 hover:text-red-700 mr-2">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('السلة فارغة! يرجى إضافة منتجات أولاً.');
+                return;
+            }
+            
+            alert(`تم إتمام الطلب بنجاح!\nعدد المنتجات: ${cartCount}\nالمجموع: ${cartTotal.toLocaleString()}\n\nشكراً لك على الشراء!`);
+            
+            // Clear cart
+            cart = [];
+            updateCartDisplay();
+            toggleCart();
+        }
+
+        // Initialize cart display
+        updateCartDisplay();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'982b2b2a766ee06b',t:'MTc1ODQ3NDU0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<html
